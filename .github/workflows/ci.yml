@@ -218,12 +218,15 @@ jobs:
   op-e2e-http-test:
     runs-on: ubuntu-latest
     needs: [op-node-test, op-batcher-test, op-proposer-test]
+    permissions:
+      contents: read
 
     steps:
       - name: Check out code
         uses: actions/checkout@v3
         with:
           submodules: recursive
+          persist-credentials: false
 
       - name: Set up Go
         uses: actions/setup-go@v4
@@ -288,3 +291,4 @@ jobs:
         if: success() || failure() # always run even if the previous step fails
         with:
           report_paths: '/tmp/test-results/op-e2e_http_true.xml'
+          annotate_only: true
